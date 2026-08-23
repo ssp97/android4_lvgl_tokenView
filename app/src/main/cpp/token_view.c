@@ -324,6 +324,28 @@ static void refresh_event(lv_event_t *event)
     if(view->refresh_cb != NULL) view->refresh_cb(view->refresh_user_data);
 }
 
+static void make_refresh_button(token_view_t *view, lv_obj_t *parent)
+{
+    lv_obj_t *button = lv_btn_create(parent);
+    lv_obj_set_pos(button, view->width - 319, 14);
+    lv_obj_set_size(button, 36, 36);
+    lv_obj_set_style_radius(button, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_color(button, lv_color_hex(COLOR_CARD), 0);
+    lv_obj_set_style_bg_opa(button, LV_OPA_COVER, 0);
+    lv_obj_set_style_bg_color(button, lv_color_hex(COLOR_TRACK), LV_STATE_PRESSED);
+    lv_obj_set_style_border_color(button, lv_color_hex(COLOR_TRACK), 0);
+    lv_obj_set_style_border_width(button, 1, 0);
+    lv_obj_set_style_shadow_width(button, 0, 0);
+    lv_obj_set_style_pad_all(button, 0, 0);
+    lv_obj_set_ext_click_area(button, 8);
+    lv_obj_add_event_cb(button, refresh_event, LV_EVENT_CLICKED, view);
+
+    lv_obj_t *icon = make_label(button, LV_SYMBOL_REFRESH, &lv_font_montserrat_20,
+                                COLOR_TEXT, 0, 0, 24);
+    lv_obj_set_style_text_align(icon, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_center(icon);
+}
+
 static void pager_event(lv_event_t *event)
 {
     if(lv_event_get_code(event) != LV_EVENT_SCROLL_END) return;
@@ -351,6 +373,7 @@ static void make_header(token_view_t *view, int page, const char *title, bool ba
     else {
         make_label(parent, title, &lv_font_montserrat_24, COLOR_TEXT, 28, 20, 280);
     }
+    make_refresh_button(view, parent);
     view->headers[page].updated = make_label(parent, "UPDATED --", &lv_font_montserrat_14,
                                              COLOR_MUTED, view->width - 275, 26, 160);
     lv_obj_set_style_text_align(view->headers[page].updated, LV_TEXT_ALIGN_RIGHT, 0);
