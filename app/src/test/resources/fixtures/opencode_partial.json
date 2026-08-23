@@ -1,0 +1,14 @@
+{
+  "usage": {
+    "rolling": {
+      "status": "ok",
+      "percent": 37.4,
+      "resetsAt": "2027-01-02T03:04:05.000Z"
+    },
+    "monthly": {
+      "status": "rate-limited",
+      "percent": 91,
+      "resetsAt": "2027-02-01T00:00:00Z"
+    }
+  }
+}

@@ -13,6 +13,7 @@ android {
         targetSdk 28
         versionCode 1
         versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
             // The Android 4.4 test phone is 32-bit ARM.
@@ -24,6 +25,11 @@ android {
                 arguments "-DANDROID_PLATFORM=android-19"
             }
         }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_7
+        targetCompatibility JavaVersion.VERSION_1_7
     }
 
     externalNativeBuild {
@@ -48,4 +54,17 @@ android {
             useLegacyPackaging true
         }
     }
+
+    lint {
+        // This is a sideloaded API-19 appliance build, not a Google Play submission.
+        disable "ExpiredTargetSdkVersion"
+    }
+}
+
+dependencies {
+    implementation "org.conscrypt:conscrypt-android:2.5.3"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"
+    androidTestImplementation "androidx.test.ext:junit:1.1.5"
+    androidTestImplementation "androidx.test:runner:1.5.2"
 }
