@@ -1,0 +1,51 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.example.lvglkitkat"
+    compileSdk 35
+    ndkVersion "25.2.9519653"
+
+    defaultConfig {
+        applicationId "com.example.lvglkitkat"
+        minSdk 19
+        targetSdk 28
+        versionCode 1
+        versionName "1.0"
+
+        ndk {
+            // The Android 4.4 test phone is 32-bit ARM.
+            abiFilters "armeabi-v7a"
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_PLATFORM=android-19"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file("src/main/cpp/CMakeLists.txt")
+            version "3.22.1"
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            // API 19 cannot load native libraries directly from every modern APK layout.
+            useLegacyPackaging true
+        }
+    }
+}
